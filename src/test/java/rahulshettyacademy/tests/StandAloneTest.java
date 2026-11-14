@@ -30,7 +30,7 @@ public class StandAloneTest {
 		//WebDriverManager.chromedriver().setup();
 		//WebDriver driver = new ChromeDriver();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		driver.manage().window().maximize();
+		//driver.manage().window().maximize();
 		driver.get("https://rahulshettyacademy.com/client");
 		LandingPage landingPage = new LandingPage(driver);
 		driver.findElement(By.id("userEmail")).sendKeys("anshika@gmail.com");
@@ -40,7 +40,7 @@ public class StandAloneTest {
 		wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".mb-3")));
 			List<WebElement> products = driver.findElements(By.cssSelector(".mb-3"));
 		
-	WebElement prod =	products.stream().filter(product->
+		WebElement prod =	products.stream().filter(product->
 		product.findElement(By.cssSelector("b")).getText().equals(productName)).findFirst().orElse(null);
 		prod.findElement(By.cssSelector(".card-body button:last-of-type")).click();
 		
